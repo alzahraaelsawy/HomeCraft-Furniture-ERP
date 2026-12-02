@@ -4,80 +4,104 @@ This page shows the Accounting module setup and workflows in Odoo for HomeCraft 
 
 ## Dashboard
 
-The Accounting dashboard summarizes sales, purchases, and the bank and cash journals. The Bank card shows a balance of -1,371,452 LE and a Misc. Operations line of 2,000,000 LE; together they equal the 628,548 LE balance of account 101001 Bank in the Trial Balance below.
+The Accounting dashboard summarizes sales, purchases, and the bank and cash journals. The Bank card shows a balance of -645,163.65 LE and a Misc. Operations line of 2,100,000 LE; together they equal the 1,454,836.35 LE balance of account 101001 Bank in the General Ledger below.
 
-![Accounting dashboard](screenshots/accounting-01-dashboard.png)
+![Accounting dashboard](screenshots/00-accounting-dashboard.png)
 
 ## Configuration
 
 ### Chart of Accounts
-The chart of accounts lists the account code, name, type, and whether reconciliation is allowed.
-![Chart of Accounts](screenshots/accounting-02-chart-of-accounts.png)
-
-### Taxes
-Sales and purchase taxes include 14% VAT, zero-rated and exempt taxes, stamp tax, schedule taxes, and withholding taxes.
-![Taxes](screenshots/accounting-03-taxes.png)
+The chart of accounts lists 32 accounts with the code, name, type, and whether reconciliation is allowed.
+![Chart of Accounts](screenshots/01-chart-of-accounts.png)
 
 ### Journals
-Journals include Sales (INV), Purchases (BILL), bank and cash journals, and miscellaneous journals.
-![Journals](screenshots/accounting-04-journals.png)
+There are 19 journals: Sales (INV), Purchases (BILL), bank journals (BNK1, BNK2, BNK3), a cash journal (CSH2), and miscellaneous journals for operations, deferred expenses, and loans. Each journal has its own sequence prefix and default account.
+![Journals](screenshots/02-journals.png)
+
+### Taxes
+There are 30 sales and purchase taxes, including 14% VAT, zero-rated and exempt taxes, stamp tax, schedule taxes, and withholding taxes.
+![Taxes](screenshots/03-taxes.png)
 
 ### Payment Terms
-![Payment Terms](screenshots/accounting-05-payment-terms.png)
+There are 11 payment terms, from Immediate Payment and fixed-day terms to end-of-month terms, an installment term (30% Now, Balance 60 Days), and an early-payment discount term (2/7 Net 30).
+![Payment Terms](screenshots/04-payment-terms.png)
 
-## Opening Balance
+## Customer Invoices
 
-The opening balance is recorded in a miscellaneous journal entry dated October 1: 2,000,000 LE debited to 101001 Bank and credited to 301001 Opening Balance Equity.
+The Invoices list shows 48 customer invoices with the statuses Paid, Posted, In Payment, and Reversed. It also includes credit notes (RINV), such as RINV/2026/00003, which has the same amount as the reversed invoice INV/2026/00033.
 
-![Opening entry](screenshots/accounting-06-opening-entry.png)
+![Customer invoices](screenshots/05-customer-invoices-list.png)
 
-## Trial Balance
+Invoice INV/2026/00007 for Mariam Mahmoud: one 6-Seater Dining Table (12,500 LE untaxed, 1,750 LE VAT, 14,250 LE total). The invoice line is split by analytic distribution between the Cairo Branch (20%) and the Alex Branch (80%), and the invoice is fully paid.
 
-The Trial Balance for November 2026 shows the initial balance, debit, credit, and end balance of each account. The report is set to posted entries; the banner notes that unposted journal entries also exist in the period.
-
-![Trial Balance](screenshots/accounting-07-trial-balance.png)
-
-## Customer Invoice and Payment
-
-Invoice INV/2026/00006 for Mariam Mahmoud: one 6-Seater Dining Table (12,500 LE untaxed, 1,750 LE VAT, 14,250 LE total). The invoice line is split by analytic distribution between the Cairo and Alex branches, and the invoice is fully paid.
-
-![Paid invoice](screenshots/accounting-08-invoice-paid.png)
-![Invoice journal items](screenshots/accounting-09-invoice-journal-items.png)
-
-## Deferred Revenue
-
-Invoice INV/2026/00027 bills the Furniture Installation Package (5,000 LE) with a deferral period from October 27, 2026 to October 27, 2027. Odoo moves the amount from Sales Account to Deferred Revenue and creates monthly deferral entries.
-
-![Deferred invoice](screenshots/accounting-10-deferred-invoice.png)
-![Deferral entries](screenshots/accounting-11-deferral-entries.png)
+![Paid invoice](screenshots/06-customer-invoice-posted.png)
 
 ## Vendor Bills
 
-The Bills list shows vendor bills and their payment status.
-![Vendor bills](screenshots/accounting-13-vendor-bills-list.png)
+The Bills list shows 16 vendor bills and their payment status, including a reversal (RBILL/2026/10/0001). The three posted bills that are not yet paid total 210,292 LE.
 
-Bill BILL/2026/10/0003 from Modern Wood Supplies was created from purchase order P00009 (Purchases button). Untaxed amount 48,300 LE, VAT 14% 6,762 LE, total 55,062 LE.
-![Vendor bill](screenshots/accounting-14-vendor-bill.png)
+![Vendor bills](screenshots/07b-vendor-bills-list.png)
 
-Its journal items debit Raw Materials Inventory per product and VAT Input, and credit Payables.
-![Vendor bill journal items](screenshots/accounting-15-vendor-bill-journal-items.png)
+Bill BILL/2026/11/0003 from Royal Furniture was created from purchase order P00057 (Purchases button). The lines are posted to 132100 Merchandise Inventory. Untaxed amount 44,040 LE, VAT 14% 6,165.60 LE, total 50,205.60 LE, and the bill is fully paid.
 
-## Budgets
+![Vendor bill](screenshots/07-vendor-bill.png)
 
-Budgets compare the planned amounts with the actual results by analytic account (branch). The list shows three open budgets: Q3 for 2026, Q4 for 2026 - Alex Revenue, and Q4 for 2026 - Alex Expense.
+Bill BILL/2026/12/0001 from Elegant Fabrics is still in Draft. It was created from purchase order P00063 with the Immediate Payment term: 5 Large Meeting Tables at 8,333.33 LE, 41,666.65 LE untaxed, 5,833.33 LE VAT, 47,499.98 LE total.
 
-![Budgets list](screenshots/accounting-16-financial-budgets.png)
+![Draft vendor bill](screenshots/07c-vendor-bill-draft.png)
 
-The Q4 for 2026 - Alex Revenue budget is a revenue budget for Alex Branch, with a period from September 1 to December 31. The budget line shows a budgeted amount of 2,500,000 LE and an achieved amount of 64,450 LE. The Budget Report button opens the comparison report.
+## Journal Entries
 
-![Budget lines](screenshots/accounting-17-budget-lines.png)
+The Journal Entries list shows 164 posted entries across all journals, including the loan reclassification entry MISC3/2026/12/0001 for 4,333,035.67 LE on the Loans journal.
 
-The Budget Report compares the budget, committed, and achieved amounts. For Alex Branch it shows a budget of 2,500,000 LE, with 64,450 LE committed and 64,450 LE achieved.
+![Journal entries](screenshots/10-journal-entries.png)
 
-![Budget report](screenshots/accounting-18-budget-report.png)
+Entry PCSH2/2026/00003 on the Cash journal is the payment of invoice INV/2026/00036. It debits 101002 Outstanding Receipts and credits 102011 Accounts Receivable for 80,900.10 LE, and it is reconciled with the invoice.
+
+![Journal entry](screenshots/10-journal-entry.png)
+
+The General Ledger lists every account with its debit, credit, and balance for December 2026. The report is set to All Journals and posted entries.
+
+![General Ledger](screenshots/11-general-ledger.png)
+
+Seven entries dated December 31 are still in Draft, for a total of 4,351,065.46 LE. They are the depreciation of the CNC Router Machine (installments 2 and 3 of 3), the loan reclassification and the principal and interest installment for 12/2026, and the deferral entries of BILL/2026/10/0005, INV/2026/00027, and INV/2026/00026.
+
+![Draft entries](screenshots/11b-unposted-entries.png)
+
+## Trial Balance
+
+The Trial Balance for December 2026 shows the initial balance, debit, credit, and end balance of each account. The report is set to posted entries; the banner notes that unposted journal entries also exist in the period.
+
+![Trial Balance](screenshots/13-trial-balance.png)
+
+The total row shows 4,983,083.62 LE in debit and 4,983,083.62 LE in credit, so the Trial Balance is balanced.
+
+![Trial Balance totals](screenshots/13b-trial-balance-totals.png)
 
 ## Profit and Loss
 
-The Profit and Loss report for 2026 shows revenue of 1,341,763.03 LE, operating expenses of 759,260.94 LE, an operating income of 582,502.09 LE, and a net profit of 582,340.85 LE. A banner notes that unposted journal entries also exist in the period.
+The Profit and Loss report for 2026 shows revenue of 1,560,385.41 LE, operating expenses of 833,580.66 LE, an operating income of 646,369.20 LE, and a net profit of 646,207.96 LE. A banner notes that unposted journal entries also exist in the period.
 
-![Profit and Loss](screenshots/accounting-25-profit-and-loss.png)
+![Profit and Loss](screenshots/14-profit-and-loss.png)
+
+## Balance Sheet
+
+The Balance Sheet as of 12/02/2026 shows total assets of 11,689,219.96 LE. Liabilities of 5,151,119.04 LE plus equity and earnings of 6,538,100.92 LE give the same total.
+
+![Balance Sheet](screenshots/15-balance-sheet.png)
+
+## Aged Receivable
+
+The Aged Receivable report groups the customer balances by overdue period. The total receivable is 118,081.40 LE, the largest balance belongs to Modern Office Solutions (60,659.40 LE), and no balance is older than 60 days.
+
+![Aged Receivable](screenshots/17-aged-receivable.png)
+
+## Tax Return
+
+The VAT Return (EG) for November 2026 shows standard-rated 14% sales with a base of 333,022.50 LE and a tax of 46,623.15 LE, and standard-rated 14% expenses with a base of 44,040 LE.
+
+![Tax Return](screenshots/16-tax-report.png)
+
+The input VAT of 6,165.60 LE is deducted from the output VAT of 46,623.15 LE, which gives a net VAT due of 40,457.55 LE.
+
+![Net VAT due](screenshots/16b-tax-report-net.png)
