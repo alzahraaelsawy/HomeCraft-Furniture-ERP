@@ -71,7 +71,6 @@ The project addresses inventory and accounting configuration through:
 The project uses Analytic Accounting to analyze revenue and costs across two branches:
 
 - Cairo Branch
-- Main Showroom – Assiut
 - Alexandria Branch
   
 This helps evaluate branch performance and supports better management decisions.
