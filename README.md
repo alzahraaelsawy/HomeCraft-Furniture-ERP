@@ -102,11 +102,11 @@ Using Odoo ERP is expected to help HomeCraft Furniture achieve:
 - [Accounting Module screenshots](Accounting-Module.md)
 - [Inventory Module screenshots](Inventory-Module.md)
 - [CRM Module screenshots](CRM-Module.md)
-
+- [Point of Sale Module screenshots](POS-Module.md)
 - 
 ## 11. Project Status
 
-This project is currently in progress. The Purchase, Sales, Accounting, Inventory, and CRM modules are documented with workflow and configuration screenshots, and the remaining modules will be added as work progresses.
+This project is complete. The Purchase, Sales, Accounting, Inventory, CRM, and Point of Sale modules are documented with workflow and configuration screenshots.
 ---
 
 **Project:** HomeCraft Furniture  
